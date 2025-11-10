@@ -3,7 +3,6 @@ import matplotlib.animation as animation
 from matplotlib import colors
 from matplotlib.widgets import Button
 from simulation import FirePropagationSimulation
-import argparse
 
 
 class SimulationGUI:
@@ -65,5 +64,5 @@ class SimulationGUI:
 
 
 def main():
-    gui = SimulationGUI(N=100, outside_temp=15, p_arbre=0.6, interval_ms=1000)
+    gui = SimulationGUI(N=100, outside_temp=25, p_arbre=0.6, interval_ms=20)
     plt.show()

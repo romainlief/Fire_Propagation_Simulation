@@ -43,14 +43,12 @@ class FirePropagationSimulation:
         return count
     
     def temperature_effect(self):
-        if self._outside_temp > 30:
-            return 0.7
-        elif self._outside_temp > 20 and self._outside_temp <=30:
-            return 0.5
-        elif self._outside_temp > 10 and self._outside_temp <=20:
-            return 0.3
-        else:
-            return 0.1
+        dico_temp = {("-inf", 0) : 0, (0, 10) : 0.1, (11, 20) : 0.3, (21, 30) : 0.5, (31, 50) : 0.7, (51, "+inf") : 1.0}
+        for (low, high), effect in dico_temp.items():
+            if (low == "-inf" or self._outside_temp >= low) and (high == "+inf" or self._outside_temp <= high):
+                return effect
+        return 0
+                    
         
     def set_tree_on_fire(self):
         for i in range(self._N):
